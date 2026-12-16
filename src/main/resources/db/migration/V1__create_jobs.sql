@@ -6,4 +6,5 @@ create table jobs (
     attempts int not null default 0,
     run_at timestamp not null default now(),
     created_at timestamp not null default now()
+
 );
