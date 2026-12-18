@@ -1,14 +1,12 @@
 package com.anchal.taskforge.controller;
-
-
 import com.anchal.taskforge.dtos.JobRequestDto;
 import com.anchal.taskforge.entity.Job;
 import com.anchal.taskforge.service.JobService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/jobs")
@@ -21,15 +19,15 @@ public class JobController {
     }
 
     @PostMapping()
-    public ResponseEntity<Job> createJob(@RequestBody JobRequestDto jobRequestDto) {
-        Job job= jobService.createJob(jobRequestDto.type(), jobRequestDto.payload());
+    public ResponseEntity<Job> createJob(@Valid @RequestBody JobRequestDto jobRequestDto) {
+        Job job= jobService.createJob(jobRequestDto.getType(), jobRequestDto.getPayload());
         return ResponseEntity
                 .status(HttpStatus.CREATED)
                 .body(job);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<Job> getJob(@PathVariable Long id) {
+    public ResponseEntity<Job> getJob(@Valid @PathVariable Long id) {
      Job job=jobService.getJobById(id);
         return ResponseEntity
                 .status(HttpStatus.OK)
