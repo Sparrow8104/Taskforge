@@ -34,8 +34,6 @@ public class Job {
         return id;
     }
 
-
-
     public String getType() {
         return type;
     }
@@ -72,7 +70,7 @@ public class Job {
         return runAt;
     }
 
-    public void setRun_At(Instant runAt) {
+    public void setRunAt(Instant runAt) {
         this.runAt = runAt;
     }
 
